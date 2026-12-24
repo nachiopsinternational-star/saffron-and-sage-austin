@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — Saffron & Sage, Austin</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="brand.css">
+<script src="js/layout.js"></script>
+<script src="js/menu.js"></script>
+</head>
+<body>
+<header id="site-header"></header>
+<div id="mobile-drawer"></div>
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge">The Menu</span>
+      <h1>Twelve dishes, one table.</h1>
+      <p class="lead">From smoky tandoori to slow-simmered curries, every plate is built for sharing. Filter by course, search by name, and build your order.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#menu-grid">Browse dishes</a>
+        <a class="btn btn-ghost" href="reservations.html">Book a table</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        <div class="card-media" style="background:linear-gradient(135deg,#f4b942,#c2410c)">Menu</div>
+        <div class="card-body"><h3>12 dishes</h3><p>Starters, mains, breads & desserts</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu-grid">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Explore</span>
+      <h2>Full menu</h2>
+    </div>
+
+    <div class="menu-controls" role="search" aria-label="Menu search and filters">
+      <div class="field">
+        <label for="menu-search" class="sr-only">Search dishes</label>
+        <input type="search" id="menu-search" placeholder="Search dishes…" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="menu-category" class="sr-only">Filter by category</label>
+        <select id="menu-category">
+          <option value="all">All categories</option>
+          <option value="starters">Starters</option>
+          <option value="mains">Mains</option>
+          <option value="breads">Breads</option>
+          <option value="desserts">Desserts</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="menu-sort" class="sr-only">Sort dishes</label>
+        <select id="menu-sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="menu-count" class="menu-count" aria-live="polite"></p>
+    <div class="grid grid-3" id="dish-grid"></div>
+    <div id="menu-empty" class="menu-empty" hidden>
+      <p>No dishes match your search. Try clearing the filters.</p>
+      <button class="btn btn-ghost" id="menu-clear">Clear filters</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Good to know</span>
+      <h2>Menu notes</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-body">
+          <h3>Veg & spicy tags</h3>
+          <p>Green leaf = vegetarian. Red chili = spicy. Most mains can be made mild on request.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Sharing plates</h3>
+          <p>Starters and breads are designed for the table. Order two or three and pass them around.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <h3>Allergies</h3>
+          <p>Tell your server about any allergies. We can adjust most dishes, but cross-contact is possible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-band" id="book">
+  <div class="container">
+    <h2>Ready to eat?</h2>
+    <p>Reserve a table for dinner, patio or private dining.</p>
+    <a class="btn btn-accent" href="reservations.html">Reserve now</a>
+  </div>
+</section>
+</main>
+<div id="footer"></div>
+
+<!-- Order Drawer -->
+<div class="overlay" id="cart-overlay" hidden></div>
+<aside class="drawer" id="cart-drawer" aria-label="Your order" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Your order</h2>
+    <button class="icon-btn" id="cart-close" aria-label="Close order drawer">&times;</button>
+  </div>
+  <div class="drawer-body" id="cart-body">
+    <p id="cart-empty" class="cart-empty">Your order is empty. Add a dish to get started.</p>
+    <ul id="cart-list" class="cart-list"></ul>
+  </div>
+  <div class="drawer-foot">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+    <button class="btn btn-primary" id="cart-checkout" disabled>Place order</button>
+    <button class="btn btn-ghost btn-sm" id="cart-clear">Clear order</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
